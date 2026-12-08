@@ -2054,15 +2054,19 @@ footer{
   .menu{
     height:52px;
   }
+  .menu{
+    border-left:0;
+  }
   .nav.open{
     position:static;
     grid-column:1 / -1;
     width:100%;
     top:auto;
   }
+  .brand,
+  .nav a,
   .nav a:last-child{
-    padding-left:20px;
-    padding-right:20px;
+    padding-inline:20px;
   }
   /* Mobile reading order: primary narrative first, supporting facts second. */
   #about .about-project-layout,
