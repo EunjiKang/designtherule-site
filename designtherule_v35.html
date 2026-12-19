@@ -2155,7 +2155,13 @@ footer{
 #collaborate .page-hero { padding-top:64px; }
 @media(max-width:900px){
  #home .hero-main, #threads .page-hero, #projects .page-hero,
- #writing .writing-hero-main, #about .page-hero, #collaborate .page-hero { padding-top:40px; }
+ #writing .writing-hero-main, #about .page-hero, #collaborate .page-hero {
+   padding-top:var(--mobile-intro-top, 40px);
+ }
+ header:has(.nav.open) + #content {
+   padding-top:0 !important;
+   --mobile-intro-top:20px;
+ }
 }
 </style>
 </head><body><a class="skip" href="#content">Skip to content</a><div class="site">
@@ -2334,7 +2340,8 @@ function showPage(id){
   const homeLink = $('header .brand');
   if (id === 'home') homeLink.setAttribute('aria-current', 'page');
   else homeLink.removeAttribute('aria-current');
-  $$('.page').forEach(p=>p.classList.toggle('active',p.id===id)); $$('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id)); $('#nav').classList.remove('open'); $('.menu').setAttribute('aria-expanded','false');}
+  $$('.page').forEach(p=>p.classList.toggle('active',p.id===id)); $$('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+}
 function projectLink(p,origin='projects'){return '#project/'+p.slug+'?from='+origin}
 function formatThreadTitle(n){
   const titles={
@@ -2589,9 +2596,15 @@ function router(){const {path,params}=routeParts(); if(path.startsWith('project/
   if(path==='writing')initWritingFilters();scrollTo({top:0,left:0,behavior:"instant"})}
 const menuBtn=$('.menu');
 if(menuBtn){
+  const nav=$('#nav');
+  const storageKey='mobileMenuOpen';
+  const open=sessionStorage.getItem(storageKey)==='true';
+  nav.classList.toggle('open',open);
+  menuBtn.setAttribute('aria-expanded',String(open));
   menuBtn.onclick=()=>{
-    const open=$('#nav').classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded',String(open));
+    const expanded=nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',String(expanded));
+    sessionStorage.setItem(storageKey,String(expanded));
   };
 }
 const mobileFilterBtn=$('.mobile-filter-toggle');
