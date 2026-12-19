@@ -90,6 +90,8 @@ body{font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;backgroun
 .site{max-width:none;margin:0;border:0;background:var(--bg)}
 header{height:52px;display:flex;align-items:stretch;background:rgba(245,243,238,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
 .brand{display:flex;align-items:center;padding:0 28px;border-right:1px solid var(--line);font-family:var(--mono);font-size:calc(10.5px + 0.5pt);font-weight:500;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.brand{color:var(--blue)}
+.brand:hover,.brand:focus-visible,.brand[aria-current="page"]{background:#eef3ff}
 .brand::after{content:none}
 .nav{margin-left:0;display:flex;flex:1}
 .nav a{display:flex;align-items:center;padding:0 20px;border-left:0;border-right:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted);transition:.18s background,.18s color}
@@ -2188,7 +2190,7 @@ footer{
 }
 </style>
 </head><body><a class="skip" href="#content">Skip to content</a><div class="site">
-<header><a class="brand" href="#home">Design the Rule</a><button aria-controls="nav" aria-expanded="false" class="menu"></button><nav aria-label="Primary" class="nav" id="nav"><a href="#home">Home</a><a href="#threads">Threads</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#collaborate">Collaborate</a></nav></header>
+<header><a class="brand" href="#home">Design the Rule</a><button aria-controls="nav" aria-expanded="false" class="menu"></button><nav aria-label="Primary" class="nav" id="nav"><a href="#threads">Threads</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#collaborate">Collaborate</a></nav></header>
 <main id="content">
 <section class="page" id="home"><div class="hero contour"><div class="hero-main"><div class="eyebrow">An inquiry-led practice across systems, governance, and repair</div><h1>The systems that shape shared life were designed. <em>They can be made visible, tested, remade, and repaired.</em></h1><div class="actions"><a class="btn primary" href="#threads">Explore the inquiry →</a><a class="btn" href="#projects">Recent work</a></div></div><div class="hero-copy"><p>My practice follows how hidden systems become visible, how alternatives are built before institutions are ready, and how experiments can become governance infrastructure. It moves across art, design, civic technology, public institutions, and land—not to present finished answers, but to make questions visible, test what might be possible, and seed forms of shared life that can endure.</p></div></div>
 <div class="section-head compact-inquiry"><div class="label">Four threads · An evolving inquiry · Questions tested through practice.</div></div><div class="thread-preview" id="home-threads"></div>
@@ -2359,7 +2361,11 @@ if(civicLedgerEntry){
 const state={thread:'all'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function routeParts(){const raw=location.hash.slice(1)||'home'; const [path,q='']=raw.split('?'); return {path,params:new URLSearchParams(q)}}
-function showPage(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id)); $$('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id)); $('#nav').classList.remove('open'); $('.menu').setAttribute('aria-expanded','false');}
+function showPage(id){
+  const homeLink = $('header .brand');
+  if (id === 'home') homeLink.setAttribute('aria-current', 'page');
+  else homeLink.removeAttribute('aria-current');
+  $$('.page').forEach(p=>p.classList.toggle('active',p.id===id)); $$('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id)); $('#nav').classList.remove('open'); $('.menu').setAttribute('aria-expanded','false');}
 function projectLink(p,origin='projects'){return '#project/'+p.slug+'?from='+origin}
 function formatThreadTitle(n){
   const titles={
