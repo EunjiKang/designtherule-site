@@ -2011,6 +2011,10 @@ footer{
     height:auto;
     min-height:52px;
     align-items:stretch;
+    background:var(--blue);
+  }
+  header:has(.brand[aria-current="page"]){
+    background:var(--ink);
   }
   .brand,
   .menu{
@@ -2018,6 +2022,7 @@ footer{
   }
   .menu{
     border-left:0;
+    color:#fff;
   }
   .nav:not(.open){
     display:none;
