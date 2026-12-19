@@ -2696,6 +2696,7 @@ if(location.hash==='#writing' || location.hash.startsWith('#writing?')){setTimeo
     document.querySelectorAll(
       "header button, header a, header [role='button'], .site-header button, .site-header a, nav button"
     ).forEach((node) => {
+      if (node.matches("header button.menu")) return;
       if ((node.textContent || "").trim().toLowerCase() === "menu") {
         node.style.setProperty("display", "none", "important");
         node.setAttribute("aria-hidden", "true");
