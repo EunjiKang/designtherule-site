@@ -89,7 +89,7 @@ footer{display:grid;grid-template-columns:1fr auto;padding:22px 24px;border-top:
 body{font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;background:var(--bg)}
 .site{max-width:none;margin:0;border:0;background:var(--bg)}
 header{height:52px;display:flex;align-items:stretch;background:rgba(245,243,238,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.brand{display:flex;align-items:center;padding:0 28px;border-right:1px solid var(--line);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.brand{display:flex;align-items:center;padding:0 28px;border-right:1px solid var(--line);font-family:var(--mono);font-size:calc(10.5px + 0.5pt);font-weight:500;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .brand::after{content:none}
 .nav{margin-left:0;display:flex;flex:1}
 .nav a{display:flex;align-items:center;padding:0 20px;border-left:0;border-right:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted);transition:.18s background,.18s color}
@@ -1660,8 +1660,6 @@ footer>div:last-child{margin-top:20px;text-align:right}
   padding-bottom:52px;
 }
 #home .position-copy .position-quote{
-  font-family:var(--display);
-  font-weight:700;
   margin-bottom:6px;
 }
 #home .position-copy .position-source{
