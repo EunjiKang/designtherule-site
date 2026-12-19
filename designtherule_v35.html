@@ -520,8 +520,7 @@ footer>div:last-child{margin-top:calc(28px + 1lh);text-align:right}
 
 
 /* v15 refinements: About and Collaborate align with the main editorial system */
-#about .page-hero h1,
-#collaborate .page-hero h1{
+#about .page-hero h1{
   font-family:var(--display);
   font-weight:600;
   letter-spacing:-.045em;
@@ -587,12 +586,6 @@ footer>div:last-child{margin-top:calc(28px + 1lh);text-align:right}
 .about-facts .education-title{
   margin-top:48px;
 }
-#collaborate .page-hero p{
-  max-width:850px;
-  font-size:16px;
-  line-height:1.75;
-  color:var(--muted);
-}
 #collaborate .routes{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -649,32 +642,7 @@ footer>div:last-child{margin-top:calc(28px + 1lh);text-align:right}
 }
 
 
-/* v15 updated — Collaborate uses the same high-level page system */
-#collaborate .page-hero{
-  padding:44px 58px 58px;
-  min-height:auto;
-  border-bottom:1px solid var(--line);
-}
-#collaborate .page-hero .eyebrow{
-  margin:0 0 40px;
-  font:500 9px var(--mono);
-  letter-spacing:.17em;
-  text-transform:uppercase;
-  color:#9a9892;
-}
-#collaborate .page-hero h1{
-  max-width:1050px;
-  margin:0 0 30px;
-  font:600 clamp(54px,7vw,92px)/.98 var(--display);
-  letter-spacing:-.045em;
-}
-#collaborate .page-hero p{
-  max-width:930px;
-  margin:0;
-  font-size:15px;
-  line-height:1.8;
-  color:var(--muted);
-}
+/* Collaborate contact layout */
 #collaborate .contact-strip{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -749,8 +717,6 @@ footer>div:last-child{margin-top:calc(28px + 1lh);text-align:right}
   #collaborate .route{border-right:0;min-height:auto}
 }
 @media(max-width:650px){
-  #collaborate .page-hero{padding:76px 24px 44px}
-  #collaborate .page-hero h1{font-size:50px}
   #collaborate .route{padding:38px 24px}
   #collaborate .route h2{margin-top:38px;font-size:28px}
 }
@@ -968,9 +934,6 @@ footer>div:last-child{margin-top:calc(28px + 1lh);text-align:right}
 
 #collaborate .page-hero h1 .title-line{
   display:block;
-}
-#collaborate .page-hero h1 .title-line + .title-line{
-  margin-top:.08em;
 }
 
 
